@@ -1,3 +1,4 @@
+
 import java.util.Random;
 
 public class Atleta implements Runnable {
@@ -5,20 +6,31 @@ public class Atleta implements Runnable {
     String nome;
     double tempo = 0;
     double metri = 0;
-    final double LUNGHEZZAGARA = 100;
+    int lunghezzaGara = 100;
 
+    public Atleta(int fieldNumero, String fieldNome) {
+        numero = fieldNumero;
+        nome = fieldNome;
 
-    public Atleta(int pNumero, String pNome) {
-        numero = pNumero;
-        nome = pNome;
     }
-
     @Override
     public void run() {
-        Random metripercorsi = new Random();
-        while (metri > LUNGHEZZAGARA) {
-            metri += metripercorsi.nextDouble(10);
-            System.out.println("metri percorsi");
+        Random random = new Random();
+        try {
+            while (metri < lunghezzaGara) {
+                double passo = random.nextDouble(10);
+                metri += passo;
+                System.out.println(nome + " (Atleta " + numero + ") ha percorso " + String.format("%.2f", metri) + " metri.");
+                Thread.sleep(1000);
+            }
+            System.out.println(nome + " (Atleta " + numero + ") ha FINITO la gara!");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.out.println(nome + " è stato interrotto.");
         }
     }
 }
+
+
+
+
